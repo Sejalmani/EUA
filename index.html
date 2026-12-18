@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Energy Utilization Analyzer</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<aside class="sidebar" id="sidebar">
+
+ <a class="brand" href="#dashboard">
+  <span class="logo">⚡</span>
+  <span>
+   <b>Energy Utilization Analyzer</b>
+   <small>ENERGY ANALYSIS SYSTEM</small>
+  </span>
+ </a>
+
+ <p class="nav-label">WORKSPACE</p>
+
+ <nav>
+  <a class="nav-link active" href="#dashboard" data-title="Dashboard">▦ &nbsp; Dashboard</a>
+  <a class="nav-link" href="#devices" data-title="Device Management">▣ &nbsp; Device Management</a>
+  <a class="nav-link" href="#monitoring" data-title="Energy Monitoring">◷ &nbsp; Energy Monitoring</a>
+  <a class="nav-link" href="#analytics" data-title="Analytics & Reports">▥ &nbsp; Analytics & Reports</a>
+  <a class="nav-link" href="#tips" data-title="Energy Saving Tips">✦ &nbsp; Energy Saving Tips</a>
+ </nav>
+
+ <div class="side-status">
+  <i></i>
+  <span>
+   <b>Demo mode</b>
+   <small>Sample browser data</small>
+  </span>
+ </div>
+
+</aside>
+
+<main class="main">
+
+ <header class="topbar">
+  <button id="menuBtn" class="menu-btn">☰</button>
+  <div>
+   <small class="eyebrow">ENERGY UTILIZATION ANALYZER</small>
+   <h1 id="pageTitle">Dashboard</h1>
+  </div>
+  <span class="date" id="todayDate"></span>
+ </header>
+
+ <!-- Hero Section -->
+
+ <section class="hero" id="dashboard">
+  <div>
+   <small>SMART ENERGY ANALYSIS</small>
+   <h2>Analyze Energy.<br>Optimize Usage.</h2>
+   <p>
+    Monitor electricity consumption, analyze energy usage
+    patterns and make smarter energy-saving decisions.
+   </p>
+   <a href="#monitoring">＋ Add energy reading</a>
+  </div>
+  <div class="hero-bolt">ϟ</div>
+ </section>
+
+ <!-- Energy Overview -->
+
+ <section class="section">
+
+  <div class="section-head">
+   <div>
+    <small class="eyebrow">AT A GLANCE</small>
+    <h2>Energy Overview</h2>
+   </div>
+   <span class="sample">● Sample data</span>
+  </div>
+
+  <div class="stats">
+
+   <article class="stat">
+    <span>Today's consumption</span>
+    <b id="todayKwh">24.8 <small>kWh</small></b>
+    <small>Recorded energy usage</small>
+   </article>
+
+   <article class="stat">
+    <span>This week's usage</span>
+    <b id="weekKwh">168.4 <small>kWh</small></b>
+    <small>Last 7 days combined</small>
+   </article>
+
+   <article class="stat">
+    <span>Estimated bill</span>
+    <b id="billAmount">₹ 198.40</b>
+    <small>Demo tariff: ₹8 per kWh</small>
+   </article>
+
+   <article class="stat">
+    <span>Registered devices</span>
+    <b id="deviceCount">4</b>
+    <small>Equipment being tracked</small>
+   </article>
+
+  </div>
+ </section>
+
+ <!-- Analytics -->
+
+ <section class="charts section" id="analytics">
+
+  <article class="panel">
+   <div class="panel-head">
+    <div>
+     <small class="eyebrow">USAGE ANALYSIS</small>
+     <h2>Energy Consumption Trend</h2>
+     <p>Daily usage over the last 7 days</p>
+    </div>
+    <span class="pill">Last 7 days</span>
+   </div>
+   <div class="chart">
+    <canvas id="usageChart"></canvas>
+   </div>
+  </article>
+
+  <article class="panel">
+   <div class="panel-head">
+    <div>
+     <small class="eyebrow">DEVICE BREAKDOWN</small>
+     <h2>Usage by Device</h2>
+     <p>Recorded energy distribution</p>
+    </div>
+   </div>
+   <div class="chart doughnut">
+    <canvas id="deviceChart"></canvas>
+   </div>
+   <div id="legend" class="legend"></div>
+  </article>
+
+ </section>
+
+ <!-- Device Management -->
+
+ <section class="section" id="devices">
+
+  <div class="section-head">
+   <div>
+    <small class="eyebrow">EQUIPMENT DIRECTORY</small>
+    <h2>Device Management</h2>
+   </div>
+   <button class="primary" id="openModal">＋ Add device</button>
+  </div>
+
+  <article class="panel table-panel">
+
+   <div class="table-head">
+    <div>
+     <b>Registered Devices</b>
+     <p>Manage the equipment you want to monitor.</p>
+    </div>
+    <span class="pill" id="deviceTotal">4 devices</span>
+   </div>
+
+   <div class="table-scroll">
+    <table>
+     <thead>
+      <tr>
+       <th>DEVICE</th>
+       <th>LOCATION</th>
+       <th>POWER RATING</th>
+       <th>STATUS</th>
+       <th>ACTION</th>
+      </tr>
+     </thead>
+     <tbody id="deviceRows"></tbody>
+    </table>
+   </div>
+
+  </article>
+ </section>
+
+ <!-- Energy Monitoring -->
+
+ <section class="section" id="monitoring">
+
+  <div class="section-head">
+   <div>
+    <small class="eyebrow">MANUAL DATA ENTRY</small>
+    <h2>Energy Monitoring</h2>
+   </div>
+  </div>
+
+  <div class="monitor-grid">
+
+   <article class="panel">
+    <div class="panel-head">
+     <div>
+      <h2>Add Energy Reading</h2>
+      <p>Record consumption for a device.</p>
+     </div>
+    </div>
+
+    <form id="readingForm">
+
+     <label for="readingDevice">Select device</label>
+     <select id="readingDevice" required></select>
+
+     <label for="readingValue">Energy consumed (kWh)</label>
+     <input id="readingValue" type="number" min=".01" step=".01" placeholder="e.g. 5.50" required>
+
+     <label for="readingDate">Reading date</label>
+     <input id="readingDate" type="date" required>
+
+     <button class="primary" type="submit">Save reading →</button>
+
+     <p id="readingMessage" class="message"></p>
+
+    </form>
+   </article>
+
+   <article class="panel">
+    <div class="panel-head">
+     <div>
+      <h2>Recent Readings</h2>
+      <p>Your latest energy entries.</p>
+     </div>
+     <span class="pill">Latest 5</span>
+    </div>
+
+    <div id="readingList"></div>
+   </article>
+
+  </div>
+ </section>
+
+ <!-- Energy Saving Tips -->
+
+ <section class="section" id="tips">
+
+  <div class="section-head">
+   <div>
+    <small class="eyebrow">USE ENERGY WISELY</small>
+    <h2>Energy Saving Tips</h2>
+   </div>
+  </div>
+
+  <div class="tips">
+
+   <article class="tip">
+    <i>☀</i>
+    <div>
+     <b>Use Natural Lighting</b>
+     <p>Make the most of daylight and switch off unnecessary lights.</p>
+    </div>
+   </article>
+
+   <article class="tip">
+    <i>❄</i>
+    <div>
+     <b>Use AC Wisely</b>
+     <p>Choose a comfortable temperature and clean filters regularly.</p>
+    </div>
+   </article>
+
+   <article class="tip">
+    <i>⏻</i>
+    <div>
+     <b>Switch Off Idle Devices</b>
+     <p>Turn off equipment when it is not being used.</p>
+    </div>
+   </article>
+
+   <article class="tip">
+    <i>⌁</i>
+    <div>
+     <b>Monitor Usage Regularly</b>
+     <p>Review readings to spot unusual increases.</p>
+    </div>
+   </article>
+
+  </div>
+ </section>
+
+ <footer>
+  Energy Utilization Analyzer · Mini Project Demo · Sample data only
+ </footer>
+
+</main>
+
+<!-- Add Device Modal -->
+
+<div class="backdrop hidden" id="deviceModal">
+
+ <div class="modal">
+
+  <div class="modal-head">
+   <div>
+    <small class="eyebrow">NEW EQUIPMENT</small>
+    <h2>Add a Device</h2>
+   </div>
+   <button id="closeModal" class="close">×</button>
+  </div>
+
+  <form id="deviceForm">
+
+   <label for="deviceName">Device name</label>
+   <input id="deviceName" maxlength="60" placeholder="e.g. Air Conditioner" required>
+
+   <label for="deviceLocation">Location</label>
+   <input id="deviceLocation" maxlength="60" placeholder="e.g. Office Room" required>
+
+   <label for="devicePower">Power rating (Watts)</label>
+   <input id="devicePower" type="number" min="1" placeholder="e.g. 1200" required>
+
+   <button class="primary" type="submit">Add Device</button>
+
+  </form>
+
+ </div>
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
